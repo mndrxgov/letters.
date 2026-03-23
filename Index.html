@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Us 💚</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f0f4f0;
+      --parchment: #c8a870;
+      --warm-brown: #4a5a1e;
+      --deep-brown: #161c0a;
+      --amber: #6b7c3a;
+      --amber-light: #8fa050;
+      --ink: #0e1f12;
+      --dim: #6b7840;
+      --seal-red: #3a4a1a;
+
+      --nalia-pink: #f2c4ce;
+      --nalia-deep: #b5667a;
+      --nalia-rose: #e8a0b0;
+      --nalia-cream: #fdf4f6;
+      --nalia-ink: #3d1a24;
+      --nalia-dim: #a0607a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', serif;
+      background-color: var(--deep-brown);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url('https://www.transparenttextures.com/patterns/paper.png');
+      background-size: 300px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.3;
+    }
+
+    /* ─── PARTICLES ─── */
+    .particle {
+      position: fixed;
+      top: -30px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0%   { opacity: 0;   transform: translateY(0) rotate(0deg); }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.3; }
+      100% { opacity: 0;   transform: translateY(105vh) rotate(540deg); }
+    }
+
+    /* ─── PAGES ─── */
+    .page { display: none; position: relative; z-index: 2; min-height: 100vh; }
+    .page.active { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; }
+
+    /* ─── LANDING ─── */
+    #page-landing {
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 40%, rgba(74,90,30,0.9) 0%, rgba(22,28,10,0.97) 75%),
+        url('https://www.transparenttextures.com/patterns/wood-pattern.png');
+      background-size: auto, 400px;
+    }
+
+    .landing-card {
+      background-color: var(--cream);
+      background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+      background-size: 200px;
+      max-width: 540px; width: 100%;
+      border-radius: 4px;
+      padding: 64px 50px 52px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.55), inset 0 0 80px rgba(107,124,58,0.06);
+      border: 1px solid rgba(107,124,58,0.25);
+      animation: cardIn 1.2s ease both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(36px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .landing-card::before, .landing-card::after {
+      content: ''; position: absolute;
+      width: 50px; height: 50px;
+      border-color: var(--amber); border-style: solid;
+    }
+    .landing-card::before { top: 16px; left: 16px; border-width: 2px 0 0 2px; }
+    .landing-card::after  { bottom: 16px; right: 16px; border-width: 0 2px 2px 0; }
+
+    .tag-line {
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 11px; color: var(--dim);
+      letter-spacing: 3px; text-transform: uppercase;
+      margin-bottom: 20px;
+      animation: fadeUp 1s 0.3s both;
+    }
+    .to-line {
+      font-family: 'Dancing Script', cursive;
+      font-size: 16px; color: var(--dim);
+      margin-bottom: 4px;
+      animation: fadeUp 1s 0.5s both;
+    }
+    .big-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: 78px; font-weight: 700;
+      color: #e8a0b0; line-height: 1;
+      margin-bottom: 8px;
+      text-shadow: 2px 3px 10px rgba(74,90,30,0.2);
+      animation: fadeUp 1s 0.6s both;
+    }
+    .endearments {
+      font-family: 'Dancing Script', cursive;
+      font-size: 19px; color: var(--amber);
+      margin-bottom: 28px; letter-spacing: 1px;
+      animation: fadeUp 1s 0.8s both;
+    }
+    .divider {
+      display: flex; align-items: center; gap: 10px;
+      margin: 0 auto 26px; max-width: 300px;
+      animation: fadeUp 1s 0.9s both;
+    }
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, #6b7c3a, transparent);
+    }
+    .divider span { font-size: 15px; }
+    .landing-desc {
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 13px; color: var(--dim); line-height: 1.9;
+      margin-bottom: 38px;
+      animation: fadeUp 1s 1s both;
+    }
+    .landing-btns {
+      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 1s 1.1s both;
+    }
+    .btn-primary {
+      font-family: 'Dancing Script', cursive;
+      font-size: 21px; font-weight: 600;
+      color: var(--cream);
+      background: linear-gradient(135deg, #3a4a1a, #6b7c3a);
+      border: none; border-radius: 3px;
+      padding: 13px 40px; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(74,90,30,0.4);
+      transition: all 0.3s; text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(74,90,30,0.5); }
+
+    .btn-nalia {
+      font-family: 'Dancing Script', cursive;
+      font-size: 21px; font-weight: 600;
+      color: var(--nalia-ink);
+      background: linear-gradient(135deg, var(--nalia-rose), var(--nalia-pink));
+      border: none; border-radius: 3px;
+      padding: 13px 40px; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(180,100,120,0.3);
+      transition: all 0.3s;
+    }
+    .btn-nalia:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(180,100,120,0.4); }
+
+    .from-line {
+      font-family: 'Dancing Script', cursive;
+      font-size: 14px; color: var(--dim);
+      margin-top: 30px;
+      animation: fadeUp 1s 1.2s both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── LETTERS PAGE (Meg's) ─── */
+    #page-letters {
+      justify-content: flex-start;
+      padding: 60px 30px 80px;
+      background-color: #eef0e0;
+      background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+      background-size: 200px;
+    }
+
+    .page-header {
+      text-align: center; margin-bottom: 50px; width: 100%;
+    }
+    .page-header h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 54px; font-weight: 700;
+      color: #1a2206;
+      text-shadow: 0 2px 8px rgba(255,255,255,0.3);
+      margin-bottom: 6px;
+    }
+    .page-header p {
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 12px; color: #4a5a1e; letter-spacing: 2px;
+    }
+
+    .back-btn {
+      font-family: 'Dancing Script', cursive;
+      font-size: 16px; color: #1a2206;
+      background: none; border: none; cursor: pointer;
+      margin-bottom: 36px; align-self: flex-start;
+      transition: color 0.2s; letter-spacing: 1px;
+    }
+    .back-btn:hover { color: var(--amber-light); }
+
+    /* letters grid */
+    .letters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 36px; max-width: 1100px; width: 100%;
+    }
+
+    /* ─── ENVELOPE ─── */
+    .envelope-wrap {
+      display: flex; flex-direction: column;
+      align-items: center; cursor: pointer;
+    }
+    .envelope {
+      width: 190px; height: 135px;
+      position: relative;
+      filter: drop-shadow(0 8px 22px rgba(80,50,20,0.35));
+      transition: transform 0.3s, filter 0.3s;
+    }
+    .envelope-wrap:hover .envelope {
+      transform: translateY(-6px) scale(1.03);
+      filter: drop-shadow(0 14px 30px rgba(120,80,30,0.4));
+    }
+    .env-body {
+      position: absolute; inset: 0;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"),
+        linear-gradient(165deg, #ede0c8 0%, #e0ceb0 50%, #d4c09a 100%);
+      background-size: 200px 200px, auto;
+      border-radius: 4px;
+      border: 1px solid rgba(100,75,40,0.3);
+      box-shadow: inset 0 0 20px rgba(60,40,15,0.08);
+    }
+    .env-bottom, .env-left, .env-right { display: none; }
+    .env-flap {
+      position: absolute; top: 0; left: 0; right: 0; height: 72px;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"),
+        linear-gradient(170deg, #6b4a2a, #4e3018);
+      background-size: 200px 200px, auto;
+      clip-path: polygon(0 0, 50% 78%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+      z-index: 10; border-radius: 4px 4px 0 0;
+    }
+    .envelope-wrap.opened .env-flap { transform: rotateX(180deg); }
+
+    .wax-seal {
+      position: absolute; top: 48px; left: 50%;
+      transform: translateX(-50%);
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      z-index: 20;
+      transition: transform 0.35s, opacity 0.35s;
+      overflow: visible;
+    }
+    /* Meg — matcha green wax */
+    .wax-meg {
+      background:
+        radial-gradient(circle at 38% 30%, #b8cc7a, #7a8e40 40%, #556430 65%, #3a4820);
+      box-shadow:
+        0 4px 14px rgba(0,0,0,0.5),
+        inset 0 3px 6px rgba(210,230,150,0.35),
+        inset 0 -2px 5px rgba(0,0,0,0.4),
+        inset 0 0 0 6px rgba(0,0,0,0.08),
+        inset 0 0 0 7px rgba(255,255,255,0.06);
+      border: 2px solid rgba(40,55,15,0.5);
+      outline: 2px solid rgba(140,165,60,0.2);
+      outline-offset: 3px;
+    }
+    /* Nalia — pink wax */
+    .wax-nalia {
+      background:
+        radial-gradient(circle at 38% 30%, #e890a8, #b5667a 45%, #8a3055 75%, #5a1530);
+      box-shadow:
+        0 3px 12px rgba(0,0,0,0.45),
+        inset 0 2px 4px rgba(255,200,220,0.3),
+        inset 0 -1px 3px rgba(0,0,0,0.3);
+      border: 2px solid rgba(130,40,80,0.4);
+      outline: 2px solid rgba(220,140,170,0.25);
+      outline-offset: 3px;
+    }
+    .envelope-wrap.opened .wax-seal {
+      opacity: 0; transform: translateX(-50%) scale(0.4);
+    }
+    .env-letter-peek {
+      position: absolute; bottom: 10px; left: 14px; right: 14px;
+      height: 0;
+      background: var(--cream); border-radius: 2px;
+      transition: height 0.45s 0.28s ease, bottom 0.45s 0.28s ease;
+      z-index: 5; box-shadow: 0 -2px 6px rgba(0,0,0,0.1);
+    }
+    .envelope-wrap.opened .env-letter-peek { height: 76px; bottom: 28px; }
+
+    .env-label {
+      font-family: 'Dancing Script', cursive;
+      font-size: 15px; font-weight: 600;
+      color: #1a2206; text-align: center;
+      margin-top: 13px; max-width: 190px; line-height: 1.4;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+      transition: color 0.3s;
+    }
+    .envelope-wrap:hover .env-label { color: #4a5a1e; }
+    .env-hint {
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 10px; color: rgba(74,90,30,0.6);
+      margin-top: 4px; letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+    .envelope-wrap:hover .env-hint { color: #4a5a1e; }
+
+    /* add letter btn */
+    .add-envelope-wrap {
+      display: flex; flex-direction: column;
+      align-items: center; cursor: pointer;
+      opacity: 0.6; transition: opacity 0.3s;
+    }
+    .add-envelope-wrap:hover { opacity: 1; }
+    .add-box {
+      width: 190px; height: 135px;
+      border: 2px dashed rgba(74,90,30,0.35);
+      border-radius: 3px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; color: rgba(200,135,42,0.5);
+      transition: all 0.3s;
+    }
+    .add-envelope-wrap:hover .add-box {
+      border-color: var(--amber-light);
+      color: var(--amber-light);
+      background: rgba(107,124,58,0.05);
+    }
+    .add-label {
+      font-family: 'Dancing Script', cursive;
+      font-size: 14px; color: rgba(74,90,30,0.6);
+      margin-top: 13px; transition: color 0.3s;
+    }
+    .add-envelope-wrap:hover .add-label { color: #4a5a1e; }
+
+    /* ─── NALIA'S SIDE ─── */
+    #page-nalia-lock {
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 40%, rgba(180,100,120,0.4) 0%, rgba(40,15,20,0.97) 75%),
+        url('https://www.transparenttextures.com/patterns/flower-trail.png');
+      background-size: auto, 300px;
+    }
+
+    .lock-card {
+      background-color: var(--nalia-cream);
+      background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+      background-size: 200px;
+      max-width: 420px; width: 100%;
+      border-radius: 4px; padding: 56px 44px 48px;
+      text-align: center; position: relative;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.5);
+      border: 1px solid rgba(180,100,130,0.3);
+      animation: cardIn 0.8s ease both;
+    }
+    .lock-card::before, .lock-card::after {
+      content: ''; position: absolute;
+      width: 40px; height: 40px;
+      border-color: var(--nalia-rose); border-style: solid;
+    }
+    .lock-card::before { top: 14px; left: 14px; border-width: 2px 0 0 2px; }
+    .lock-card::after  { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; }
+
+    .lock-icon { font-size: 36px; margin-bottom: 16px; }
+    .lock-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 42px; font-weight: 700;
+      color: var(--nalia-deep); margin-bottom: 8px;
+    }
+    .lock-sub {
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 12px; color: var(--nalia-dim);
+      letter-spacing: 2px; margin-bottom: 32px;
+    }
+    .lock-input {
+      width: 100%; padding: 12px 18px;
+      font-family: 'Lora', serif; font-size: 14px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(180,100,130,0.3);
+      border-radius: 3px; color: var(--nalia-ink);
+      text-align: center; letter-spacing: 4px;
+      outline: none; margin-bottom: 8px;
+      transition: border-color 0.2s;
+    }
+    .lock-input:focus { border-color: var(--nalia-deep); }
+    .lock-error {
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 11px; color: #b54060;
+      min-height: 18px; margin-bottom: 16px;
+    }
+    .btn-pink {
+      font-family: 'Dancing Script', cursive;
+      font-size: 20px; font-weight: 600;
+      color: white;
+      background: linear-gradient(135deg, var(--nalia-deep), var(--nalia-rose));
+      border: none; border-radius: 3px;
+      padding: 12px 40px; cursor: pointer;
+      box-shadow: 0 4px 18px rgba(180,100,120,0.35);
+      transition: all 0.3s; width: 100%;
+    }
+    .btn-pink:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(180,100,120,0.45); }
+
+    /* ─── NALIA'S LETTERS PAGE ─── */
+    #page-nalia-letters {
+      justify-content: flex-start;
+      padding: 60px 30px 80px;
+      background:
+        radial-gradient(ellipse 100% 50% at 50% 0%, rgba(180,100,120,0.35) 0%, transparent 55%),
+        linear-gradient(180deg, #2a1018, #1a080e);
+    }
+
+    .nalia-header h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 50px; font-weight: 700;
+      color: var(--nalia-pink);
+      text-shadow: 0 2px 14px rgba(180,100,130,0.5);
+      margin-bottom: 6px;
+    }
+    .nalia-header p {
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 12px; color: var(--nalia-dim); letter-spacing: 2px;
+    }
+
+    /* nalia's envelopes */
+    .nalia-envelope .env-body {
+      background:
+        radial-gradient(ellipse 60% 40% at 20% 30%, rgba(240,180,200,0.3) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 80% 70%, rgba(180,100,130,0.15) 0%, transparent 65%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"),
+        linear-gradient(165deg, #fce8ee 0%, #f0c8d8 50%, #e0a8c0 100%);
+      background-size: auto, auto, 200px 200px, auto;
+      border: 1px solid rgba(180,100,130,0.25);
+      box-shadow: inset 0 0 40px rgba(160,80,110,0.1), inset 0 0 8px rgba(140,60,90,0.08);
+    }
+    .nalia-envelope .env-flap {
+      background: linear-gradient(175deg, #fdf0f4, #f0c8d8);
+    }
+    .nalia-envelope .env-letter-peek {
+      background: var(--nalia-cream);
+    }
+    .nalia-env-label {
+      color: var(--nalia-pink) !important;
+    }
+    .envelope-wrap:hover .nalia-env-label { color: var(--nalia-rose) !important; }
+
+    /* write new letter btn for nalia */
+    .nalia-add-box {
+      border: 2px dashed rgba(200,140,160,0.4) !important;
+      color: rgba(200,140,160,0.5) !important;
+    }
+    .add-envelope-wrap:hover .nalia-add-box {
+      border-color: var(--nalia-rose) !important;
+      color: var(--nalia-rose) !important;
+      background: rgba(200,140,160,0.05) !important;
+    }
+    .nalia-add-label { color: rgba(200,140,160,0.5) !important; }
+    .add-envelope-wrap:hover .nalia-add-label { color: var(--nalia-rose) !important; }
+
+    /* ─── LETTER MODAL ─── */
+    #letter-modal {
+      display: none; position: fixed; inset: 0;
+      z-index: 1002; align-items: center; justify-content: center;
+      padding: 30px 20px;
+      perspective: 800px;
+    }
+    #letter-modal.active { display: flex; }
+
+    /* envelope preview that pops close to screen */
+    .modal-envelope-flash {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.4) rotateY(40deg);
+      z-index: 1001;
+      pointer-events: none;
+      animation: envPopClose 0.7s cubic-bezier(0.2,0.8,0.4,1) forwards;
+
+    }
+    /* envelope zooms in tilted & open, then fades, then letter appears */
+    @keyframes envZoomIn {
+      0%   { transform: translate(-50%,-50%) scale(0.1) rotateZ(-25deg); opacity: 0; }
+      30%  { opacity: 1; }
+      60%  { transform: translate(-50%,-50%) scale(1.25) rotateZ(-12deg); opacity: 1; }
+      80%  { transform: translate(-50%,-50%) scale(1.18) rotateZ(-10deg); opacity: 1; }
+      100% { transform: translate(-50%,-50%) scale(1.2)  rotateZ(-10deg); opacity: 1; }
+    }
+    @keyframes envZoomOut {
+      0%   { transform: translate(-50%,-50%) scale(1.2) rotateZ(-10deg); opacity: 1; }
+      100% { transform: translate(-50%,-50%) scale(1.5) rotateZ(-10deg); opacity: 0; }
+    }
+    .env-pop-overlay {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(10,20,14,0.82);
+      backdrop-filter: blur(4px);
+      animation: fadeIn 0.25s ease both;
+      pointer-events: none;
+    }
+    .modal-envelope-flash {
+      position: fixed;
+      top: 50%; left: 50%;
+      z-index: 1001;
+      pointer-events: none;
+      width: min(92vw, 540px);
+      height: min(68vw, 390px);
+    }
+    .modal-envelope-flash.zoom-in  { animation: envZoomIn  0.55s cubic-bezier(0.2,0.8,0.3,1) forwards; }
+    .modal-envelope-flash.zoom-out { animation: envZoomOut 0.3s ease-in forwards; }
+
+    .modal-backdrop {
+      position: absolute; inset: 0;
+      background: rgba(15,6,2,0.88);
+      backdrop-filter: blur(5px); cursor: pointer;
+      animation: fadeIn 0.3s ease;
+    }
+    .letter-paper {
+      position: relative; z-index: 2;
+      background-color: #eef0e0;
+      background-image:
+        url('https://www.transparenttextures.com/patterns/cream-paper.png'),
+        repeating-linear-gradient(transparent, transparent 27px, rgba(74,90,30,0.1) 28px);
+      background-size: 200px, auto;
+      max-width: 580px; width: 100%;
+      max-height: 88vh; overflow-y: auto;
+      border-radius: 3px; padding: 62px 58px 52px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+      border: 1px solid rgba(107,124,58,0.35);
+      animation: letterIn 0.45s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    .letter-paper::before, .letter-paper::after {
+      content: ''; position: absolute;
+      width: 38px; height: 38px;
+      border-color: rgba(160,210,180,0.4); border-style: solid;
+    }
+    .letter-paper::before { top: 14px; left: 14px; border-width: 1px 0 0 1px; }
+    .letter-paper::after  { bottom: 14px; right: 14px; border-width: 0 1px 1px 0; }
+
+    /* nalia's letter paper */
+    .letter-paper.nalia-paper {
+      background-color: #3d1a24;
+      background-image:
+        url('https://www.transparenttextures.com/patterns/paper.png'),
+        repeating-linear-gradient(transparent, transparent 27px, rgba(255,255,255,0.05) 28px);
+      background-size: 300px, auto;
+      border: 1px solid rgba(180,100,130,0.3);
+    }
+    .letter-paper.nalia-paper::before,
+    .letter-paper.nalia-paper::after {
+      border-color: rgba(240,190,210,0.35);
+    }
+
+    @keyframes letterIn {
+      from { opacity: 0; transform: scale(0.87) translateY(28px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .letter-date {
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 11px; color: var(--dim);
+      letter-spacing: 1px; margin-bottom: 20px; text-align: right;
+    }
+    .nalia-paper .letter-date { color: rgba(240,190,210,0.7); }
+
+    .letter-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 40px; font-weight: 700;
+      color: #1a2206; text-align: center;
+      line-height: 1.2; margin-bottom: 24px;
+      text-shadow: 1px 2px 6px rgba(255,255,255,0.1);
+    }
+    .nalia-paper .letter-title { color: var(--nalia-pink); text-shadow: 1px 2px 8px rgba(255,200,220,0.2); }
+
+    .letter-divider {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 28px;
+    }
+    .letter-divider::before, .letter-divider::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(107,124,58,0.45), transparent);
+    }
+    .nalia-paper .letter-divider::before,
+    .nalia-paper .letter-divider::after {
+      background: linear-gradient(to right, transparent, rgba(240,190,210,0.4), transparent);
+    }
+    .letter-divider span { font-size: 13px; }
+
+    .letter-body {
+      font-family: 'Dancing Script', cursive;
+      font-size: 20px; color: #1a2206; line-height: 2; min-height: 180px;
+      white-space: pre-wrap;
+    }
+    .nalia-paper .letter-body { color: var(--nalia-cream); }
+
+    .letter-placeholder {
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 13px; color: rgba(74,90,30,0.35);
+      text-align: center; padding: 28px 0;
+    }
+    .letter-sign {
+      font-family: 'Dancing Script', cursive;
+      font-size: 24px; color: #1a2206;
+      text-align: right; margin-top: 28px;
+    }
+    .nalia-paper .letter-sign { color: var(--nalia-cream); }
+
+    .close-btn {
+      position: absolute; top: 14px; right: 18px;
+      background: none; border: none;
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 12px; color: var(--dim);
+      cursor: pointer; letter-spacing: 1px; transition: color 0.2s;
+    }
+    .close-btn { color: var(--dim) !important; }
+    .close-btn:hover { color: #1a2206 !important; }
+
+    /* ─── WRITE MODAL ─── */
+    #write-modal {
+      display: none; position: fixed; inset: 0;
+      z-index: 1000; align-items: center; justify-content: center;
+      padding: 30px 20px;
+    }
+    #write-modal.active { display: flex; }
+
+    .write-paper {
+      position: relative; z-index: 2;
+      max-width: 580px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      border-radius: 3px; padding: 56px 52px 46px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+      animation: letterIn 0.45s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    .write-paper.meg-write {
+      background-color: var(--cream);
+      background-image:
+        url('https://www.transparenttextures.com/patterns/cream-paper.png'),
+        repeating-linear-gradient(transparent, transparent 27px, rgba(74,90,30,0.09) 28px);
+      background-size: 200px, auto;
+      border: 1px solid rgba(107,124,58,0.2);
+    }
+    .write-paper.nalia-write {
+      background-color: var(--nalia-cream);
+      background-image:
+        url('https://www.transparenttextures.com/patterns/cream-paper.png'),
+        repeating-linear-gradient(transparent, transparent 27px, rgba(180,100,130,0.1) 28px);
+      background-size: 200px, auto;
+      border: 1px solid rgba(180,100,130,0.2);
+    }
+    .write-paper::before, .write-paper::after {
+      content: ''; position: absolute;
+      width: 36px; height: 36px; border-style: solid;
+    }
+    .meg-write::before, .meg-write::after { border-color: rgba(107,124,58,0.35); }
+    .nalia-write::before, .nalia-write::after { border-color: rgba(180,100,130,0.35); }
+    .write-paper::before { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+    .write-paper::after  { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+
+    .write-title-label {
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 11px; letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 8px; display: block;
+    }
+    .meg-write .write-title-label { color: var(--dim); }
+    .nalia-write .write-title-label { color: var(--nalia-dim); }
+
+    .write-title-input {
+      width: 100%; font-family: 'Dancing Script', cursive;
+      font-size: 28px; font-weight: 600;
+      background: transparent; border: none;
+      border-bottom: 1px solid rgba(74,90,30,0.2);
+      outline: none; padding: 4px 0 8px; margin-bottom: 24px;
+    }
+    .meg-write .write-title-input { color: var(--warm-brown); }
+    .nalia-write .write-title-input {
+      color: var(--nalia-deep);
+      border-bottom-color: rgba(180,100,130,0.2);
+    }
+    .write-title-input::placeholder { opacity: 0.35; }
+
+    .write-body-input {
+      width: 100%; min-height: 260px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 20px; line-height: 2;
+      background: transparent; border: none; outline: none;
+      resize: none; padding: 0;
+    }
+    .meg-write .write-body-input { color: var(--ink); }
+    .nalia-write .write-body-input { color: var(--nalia-ink); }
+    .write-body-input::placeholder { opacity: 0.3; }
+
+    .write-actions {
+      display: flex; gap: 12px; justify-content: flex-end;
+      margin-top: 28px; flex-wrap: wrap;
+    }
+    .btn-save {
+      font-family: 'Dancing Script', cursive;
+      font-size: 18px; font-weight: 600;
+      border: none; border-radius: 3px;
+      padding: 10px 32px; cursor: pointer; transition: all 0.3s;
+    }
+    .meg-write .btn-save {
+      color: var(--cream);
+      background: linear-gradient(135deg, #3a4a1a, #6b7c3a);
+      box-shadow: 0 4px 16px rgba(74,90,30,0.35);
+    }
+    .nalia-write .btn-save {
+      color: white;
+      background: linear-gradient(135deg, var(--nalia-deep), var(--nalia-rose));
+      box-shadow: 0 4px 16px rgba(180,100,120,0.35);
+    }
+    .btn-save:hover { transform: translateY(-2px); }
+    .btn-cancel {
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 13px; color: var(--dim);
+      background: none; border: none; cursor: pointer;
+      padding: 10px 16px; transition: color 0.2s;
+    }
+    .btn-cancel:hover { color: var(--warm-brown); }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .letter-paper::-webkit-scrollbar,
+    .write-paper::-webkit-scrollbar { width: 4px; }
+    .letter-paper::-webkit-scrollbar-thumb,
+    .write-paper::-webkit-scrollbar-thumb {
+      background: rgba(74,90,30,0.25); border-radius: 2px;
+    }
+    /* ─── ENVELOPE TILT ANIMATION ─── */
+    @keyframes envTilt {
+      0%   { transform: rotate(0deg) scale(1); }
+      30%  { transform: rotate(-15deg) scale(1.08) translateX(-8px); }
+      60%  { transform: rotate(-20deg) scale(1.1) translateX(-10px); }
+      100% { transform: rotate(-18deg) scale(1.08) translateX(-8px); }
+    }
+    @keyframes letterSlide {
+      0%   { opacity: 0; transform: scale(0.9) translateY(20px) rotate(2deg); }
+      100% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
+    }
+    .envelope-wrap.tilting .envelope {
+      animation: envTilt 0.5s cubic-bezier(0.34,1.2,0.64,1) forwards;
+      filter: drop-shadow(0 20px 40px rgba(74,90,30,0.5));
+    }
+    .letter-paper.slide-in {
+      animation: letterSlide 0.55s cubic-bezier(0.34,1.4,0.64,1) both !important;
+    }
+
+    /* ── TABS ── */
+    .tab-bar {
+      display: flex; gap: 0; margin-bottom: 36px;
+      border-bottom: 2px solid rgba(74,90,30,0.2);
+      width: 100%; max-width: 500px;
+    }
+    .tab-btn {
+      font-family: 'Dancing Script', cursive;
+      font-size: 18px; font-weight: 600;
+      padding: 10px 28px; cursor: pointer;
+      background: none; border: none;
+      color: rgba(74,90,30,0.45);
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.25s; letter-spacing: 1px;
+    }
+    .tab-btn.active {
+      color: #1a2206;
+      border-bottom-color: #4a5a1e;
+    }
+    .tab-btn:hover { color: #4a5a1e; }
+
+    .nalia-tab-bar { border-bottom-color: rgba(180,100,130,0.2); }
+    .nalia-tab-bar .tab-btn { color: rgba(180,100,130,0.4); }
+    .nalia-tab-bar .tab-btn.active { color: var(--nalia-deep); border-bottom-color: var(--nalia-deep); }
+    .nalia-tab-bar .tab-btn:hover { color: var(--nalia-deep); }
+
+    /* ── DELETE BUTTON on envelope ── */
+    .env-delete-btn {
+      position: absolute; top: -8px; right: -8px;
+      width: 24px; height: 24px;
+      background: #c0392b; color: white;
+      border: none; border-radius: 50%; cursor: pointer;
+      font-size: 12px; font-weight: 700;
+      display: none; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      z-index: 20; transition: transform 0.2s, background 0.2s;
+      line-height: 1;
+    }
+    .envelope-wrap:hover .env-delete-btn { display: flex; }
+    .env-delete-btn:hover { background: #922b21; transform: scale(1.15); }
+
+    /* unsent badge */
+    .unsent-badge {
+      font-family: 'Orbitron', 'Lora', serif;
+      font-size: 9px; letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(74,90,30,0.5);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    /* ── ENVELOPE ACTION BUTTONS ── */
+    .env-actions {
+      display: flex; gap: 8px; justify-content: center;
+      margin-top: 8px;
+    }
+    .env-action-btn {
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 11px; color: var(--dim);
+      background: none; border: none; cursor: pointer;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(74,90,30,0.2);
+      transition: all 0.2s; letter-spacing: 0.5px;
+    }
+    .env-action-btn:hover { background: rgba(74,90,30,0.08); color: #1a2206; }
+    .env-action-btn.delete-btn { border-color: rgba(160,40,40,0.2); }
+    .env-action-btn.delete-btn:hover { background: rgba(160,40,40,0.08); color: #8b1a1a; border-color: rgba(160,40,40,0.4); }
+
+    .nalia-action .env-action-btn { border-color: rgba(180,100,130,0.2); color: var(--nalia-dim); }
+    .nalia-action .env-action-btn:hover { background: rgba(180,100,130,0.08); color: var(--nalia-deep); }
+    .nalia-action .env-action-btn.delete-btn { border-color: rgba(160,40,40,0.2); }
+    .nalia-action .env-action-btn.delete-btn:hover { background: rgba(160,40,40,0.08); color: #8b1a1a; }
+
+    /* remove old hover delete btn */
+    .env-delete-btn { display: none !important; }
+
+
+    /* ── MODAL TOP BAR BUTTONS ── */
+    .modal-top-btn {
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 11px; cursor: pointer;
+      padding: 4px 12px; border-radius: 20px;
+      border: 1px solid; transition: all 0.2s;
+      background: none; letter-spacing: 0.5px;
+    }
+    .modal-top-btn.close-t { color: var(--dim); border-color: rgba(74,90,30,0.2); }
+    .modal-top-btn.close-t:hover { background: rgba(74,90,30,0.08); color: #1a2206; }
+    .modal-top-btn.edit-t  { color: #3a4820; border-color: rgba(74,90,30,0.3); }
+    .modal-top-btn.edit-t:hover { background: rgba(74,90,30,0.1); color: #1a2206; }
+    .modal-top-btn.delete-t { color: #8b1a1a; border-color: rgba(160,40,40,0.25); }
+    .modal-top-btn.delete-t:hover { background: rgba(160,40,40,0.08); }
+
+    .nalia-paper .modal-top-btn.close-t { color: rgba(240,190,210,0.7); border-color: rgba(240,190,210,0.2); }
+    .nalia-paper .modal-top-btn.close-t:hover { background: rgba(240,190,210,0.1); color: var(--nalia-cream); }
+    .nalia-paper .modal-top-btn.edit-t  { color: var(--nalia-pink); border-color: rgba(240,190,210,0.3); }
+    .nalia-paper .modal-top-btn.edit-t:hover { background: rgba(240,190,210,0.1); }
+
+    /* ── JAR BUTTON ON LANDING ── */
+    .jar-btn {
+      font-family: 'Dancing Script', cursive;
+      font-size: 17px; font-weight: 600;
+      color: var(--warm-brown);
+      background: none;
+      border: 1px solid rgba(74,90,30,0.25);
+      border-radius: 3px;
+      padding: 7px 24px;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all 0.3s;
+      letter-spacing: 1px;
+      display: inline-block;
+    }
+    .jar-btn:hover { background: rgba(74,90,30,0.06); border-color: var(--amber); color: var(--amber); }
+
+    /* ── JAR MODAL ── */
+    #jar-modal {
+      display: none; position: fixed; inset: 0;
+      z-index: 1000; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    #jar-modal.active { display: flex; }
+
+    .jar-container {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0;
+      animation: letterIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+      padding: 16px 20px;
+    }
+    .jar-main-row {
+      display: flex; flex-direction: row; align-items: center;
+      gap: 48px;
+      width: 100%;
+      justify-content: space-between;
+      padding: 0 10px;
+    }
+    .jar-left {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .jar-right {
+      display: flex; flex-direction: column;
+      justify-content: center;
+    }
+    .jar-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 52px; font-weight: 700;
+      color: #c96080;
+      text-shadow: 0 2px 10px rgba(180,80,110,0.3), 0 1px 0 rgba(255,255,255,0.6);
+      margin-bottom: 6px;
+      margin-top: -10px;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+    .jar-backdrop {
+      position: absolute; inset: 0;
+      cursor: pointer;
+      overflow: hidden;
+      background-color: #f0e6d6;
+      background-image:
+        /* watercolor washes */
+        radial-gradient(ellipse 80% 60% at 15% 20%, rgba(232,180,200,0.35) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 55% at 85% 15%, rgba(180,210,185,0.3) 0%, transparent 60%),
+        radial-gradient(ellipse 90% 50% at 50% 85%, rgba(200,180,230,0.25) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 70% at 80% 75%, rgba(245,200,160,0.28) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 30% 60%, rgba(180,220,210,0.2) 0%, transparent 55%),
+        url('https://www.transparenttextures.com/patterns/cream-paper.png');
+      background-size: auto, auto, auto, auto, auto, 200px;
+    }
+    /* botanical SVG decorations */
+    .jar-backdrop::before { content: \'\'; background: none; pointer-events: none; }
+
+    /* ── JAR MODAL ── */
+    #jar-modal {
+      display: none; position: fixed; inset: 0;
+      z-index: 1000; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    #jar-modal.active { display: flex; }
+
+    .jar-container {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0;
+      animation: letterIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+      padding: 16px 20px;
+    }
+    .jar-main-row {
+      display: flex; flex-direction: row; align-items: center;
+      gap: 48px;
+      width: 100%;
+      justify-content: space-between;
+      padding: 0 10px;
+    }
+    .jar-left {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .jar-right {
+      display: flex; flex-direction: column;
+      justify-content: center;
+    }
+    .jar-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 52px; font-weight: 700;
+      color: #c96080;
+      text-shadow: 0 2px 10px rgba(180,80,110,0.3), 0 1px 0 rgba(255,255,255,0.6);
+      margin-bottom: 6px;
+      margin-top: -10px;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+    .jar-backdrop {
+      position: absolute; inset: 0;
+      cursor: pointer;
+      overflow: hidden;
+      background-color: #f0e6d6;
+      background-image:
+        /* watercolor washes */
+        radial-gradient(ellipse 80% 60% at 15% 20%, rgba(232,180,200,0.35) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 55% at 85% 15%, rgba(180,210,185,0.3) 0%, transparent 60%),
+        radial-gradient(ellipse 90% 50% at 50% 85%, rgba(200,180,230,0.25) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 70% at 80% 75%, rgba(245,200,160,0.28) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 30% 60%, rgba(180,220,210,0.2) 0%, transparent 55%),
+        url('https://www.transparenttextures.com/patterns/cream-paper.png');
+      background-size: auto, auto, auto, auto, auto, 200px;
+    }
+    /* botanical SVG decorations */
+    .jar-backdrop::before { content: \'\'; background: none; pointer-events: none; }
+    /* top corner botanical sprigs */
+    .jar-backdrop::after { content: ''; background: none; pointer-events: none; }
+    .jar-close { display: none; }
+    .jar-back-btn {
+      position: absolute; top: -28px; left: 0;
+      background: none; border: none;
+      font-family: 'Dancing Script', cursive;
+      font-size: 17px; color: rgba(74,90,30,0.65);
+      cursor: pointer; transition: color 0.2s;
+      z-index: 10; letter-spacing: 0.5px;
+    }
+    .jar-back-btn:hover { color: #1a2206; }
+
+    /* mason jar */
+    .mason-jar { position: relative; width: 220px; }
+
+    .jar-lid-ring {
+      width: 214px; height: 13px; margin: 0 auto;
+      background: linear-gradient(180deg, #e8cc80, #b89040);
+      border-radius: 3px 3px 0 0;
+      position: relative; z-index: 6;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    }
+    .jar-lid {
+      width: 195px; height: 22px; margin: 0 auto;
+      background: linear-gradient(180deg, #c8a060, #a07828);
+      border-radius: 2px 2px 0 0;
+      position: relative; z-index: 5;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      border: 1px solid rgba(80,50,10,0.4);
+    }
+    .jar-body {
+      width: 220px; height: 310px;
+      background:
+        linear-gradient(110deg, rgba(255,255,255,0.55) 0%, rgba(220,240,230,0.25) 20%, rgba(200,230,215,0.15) 60%, rgba(255,255,255,0.3) 100%),
+        rgba(210,235,220,0.45);
+      border: 1.5px solid rgba(180,220,200,0.7);
+      border-radius: 8px 8px 22px 22px;
+      position: relative; overflow: hidden;
+      box-shadow:
+        inset 6px 0 22px rgba(255,255,255,0.5),
+        inset -4px 0 14px rgba(180,220,200,0.2),
+        inset 0 -8px 20px rgba(150,200,180,0.15),
+        0 8px 32px rgba(0,0,0,0.35);
+      backdrop-filter: blur(2px);
+    }
+    .jar-shine {
+      position: absolute; top: 8px; left: 10px;
+      width: 18px; height: 75%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.28), transparent);
+      border-radius: 12px;
+      pointer-events: none; z-index: 10;
+    }
+    .jar-shine2 {
+      position: absolute; top: 8px; right: 10px;
+      width: 8px; height: 40%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), transparent);
+      border-radius: 8px;
+      pointer-events: none; z-index: 10;
+    }
+    /* bottom glass tint */
+    .jar-bottom-tint {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 30px;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.08));
+      pointer-events: none; z-index: 9;
+    }
+
+    /* slips inside jar — absolute positioned */
+    .jar-slips {
+      position: absolute; inset: 0;
+      z-index: 2;
+    }
+    .paper-slip {
+      position: absolute;
+      border-radius: 2px;
+      cursor: pointer;
+      box-shadow: 1px 2px 5px rgba(0,0,0,0.3);
+      transition: transform 0.2s, box-shadow 0.2s, z-index 0s;
+    }
+    .paper-slip:hover {
+      box-shadow: 2px 5px 14px rgba(0,0,0,0.4);
+      z-index: 20 !important;
+    }
+    /* folded corner */
+    .paper-slip::after {
+      content: '';
+      position: absolute; bottom: 0; right: 0;
+      width: 8px; height: 8px;
+      background: rgba(0,0,0,0.1);
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    }
+    .jar-empty {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 12px; color: rgba(200,230,200,0.4);
+      text-align: center; padding: 16px;
+      pointer-events: none;
+    }
+
+    /* add note area */
+    .jar-add-section {
+      width: 220px;
+      background: rgba(20,30,8,0.88);
+      border: 1px solid rgba(107,124,58,0.3);
+      border-radius: 6px; padding: 14px 16px;
+      backdrop-filter: blur(4px);
+    }
+    .jar-add-section h3 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 17px; color: #d4dba8;
+      margin-bottom: 8px;
+    }
+    .note-text-input {
+      width: 100%; font-family: 'Dancing Script', cursive;
+      font-size: 15px; background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(107,124,58,0.25);
+      border-radius: 3px; padding: 8px 10px;
+      outline: none; resize: none; min-height: 52px;
+      color: #1a2206; margin-bottom: 10px;
+    }
+    .note-text-input::placeholder { opacity: 0.3; }
+    .note-options {
+      display: flex; gap: 7px; align-items: center; flex-wrap: wrap;
+    }
+    .note-author-input {
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 11px; background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(107,124,58,0.2);
+      border-radius: 20px; padding: 4px 10px;
+      outline: none; color: #1a2206; width: 80px;
+    }
+    .color-swatches { display: flex; gap: 5px; align-items: center; }
+    .swatch {
+      width: 18px; height: 18px; border-radius: 50%;
+      cursor: pointer; border: 2px solid transparent;
+      transition: transform 0.2s; flex-shrink: 0;
+    }
+    .swatch.selected { border-color: white; transform: scale(1.3); }
+    .btn-add-note {
+      font-family: 'Dancing Script', cursive;
+      font-size: 15px; font-weight: 600;
+      color: #eef0e0;
+      background: linear-gradient(135deg, #3a4a1a, #6b7c3a);
+      border: none; border-radius: 3px;
+      padding: 6px 14px; cursor: pointer;
+      transition: all 0.2s; margin-left: auto;
+    }
+    .btn-add-note:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* ── NOTE POPUP ── */
+    #note-popup {
+      display: none; position: fixed; inset: 0;
+      z-index: 1100; align-items: center; justify-content: center; padding: 20px;
+    }
+    #note-popup.active { display: flex; }
+    .note-popup-card {
+      position: relative; z-index: 2;
+      min-width: 220px; max-width: 300px;
+      padding: 24px 24px 36px;
+      border-radius: 2px;
+      box-shadow: 4px 6px 28px rgba(0,0,0,0.4);
+      animation: letterIn 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+      font-family: 'Dancing Script', cursive;
+      font-size: 19px; line-height: 1.65;
+      word-break: break-word;
+    }
+    .note-popup-author {
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 10px; opacity: 0.6;
+      position: absolute; bottom: 9px; right: 12px;
+      letter-spacing: 1px;
+    }
+    .note-popup-close {
+      position: absolute; top: 7px; right: 9px;
+      background: none; border: none; cursor: pointer;
+      font-size: 13px; opacity: 0.45; transition: opacity 0.2s;
+    }
+    .note-popup-close:hover { opacity: 0.9; }
+    .note-actions-bar {
+      position: absolute; bottom: 10px; left: 12px;
+      display: flex; gap: 14px; align-items: center;
+    }
+    .note-popup-delete {
+      background: none; border: none; cursor: pointer;
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 11px; opacity: 0.45; transition: opacity 0.2s;
+      color: #8b1a1a; padding: 0;
+    }
+    .note-popup-delete:hover { opacity: 0.9; }
+    #note-edit-btn {
+      background: none; border: none; cursor: pointer;
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 11px; opacity: 0.45; transition: opacity 0.2s;
+      padding: 0;
+    }
+    #note-edit-btn:hover { opacity: 0.9; }
+    .note-popup-author {
+      position: absolute; bottom: 10px; right: 12px;
+      font-family: 'Lora', serif; font-style: italic;
+      font-size: 10px; opacity: 0.6; letter-spacing: 1px;
+    }
+
+    /* ── UNREAD RED DOT ── */
+    .unread-dot {
+      position: absolute; top: -5px; right: -5px;
+      width: 12px; height: 12px;
+      background: #c0182a;
+      border-radius: 50%;
+      border: 2px solid #eef0e0;
+      z-index: 25;
+      box-shadow: 0 0 6px rgba(192,24,42,0.6);
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { box-shadow: 0 0 4px rgba(192,24,42,0.5); }
+      50% { box-shadow: 0 0 10px rgba(192,24,42,0.9); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PARTICLES -->
+  <div class="particle" style="left:5%;  animation-duration:13s; animation-delay:0s;">🍂</div>
+  <div class="particle" style="left:12%; animation-duration:10s; animation-delay:2s;">🍁</div>
+  <div class="particle" style="left:22%; animation-duration:15s; animation-delay:5s;">🍂</div>
+  <div class="particle" style="left:35%; animation-duration:11s; animation-delay:1s;">🌿</div>
+  <div class="particle" style="left:48%; animation-duration:14s; animation-delay:7s;">🍂</div>
+  <div class="particle" style="left:60%; animation-duration:9s;  animation-delay:3s;">🍁</div>
+  <div class="particle" style="left:72%; animation-duration:12s; animation-delay:6s;">🍂</div>
+  <div class="particle" style="left:85%; animation-duration:16s; animation-delay:4s;">🌿</div>
+  <div class="particle" style="left:93%; animation-duration:11s; animation-delay:8s;">🍁</div>
+
+  <!-- ════════ LANDING ════════ -->
+  <div id="page-landing" class="page active">
+    <div class="landing-card">
+      <p class="tag-line">✦ a little something ✦</p>
+      <p class="to-line">for</p>
+      <h1 class="big-name">Us</h1>
+      <div class="divider"><span>💚</span></div>
+      <p class="landing-desc">
+        some things are better said in letters —<br>
+        so here are all of ours, written with love.
+      </p>
+      <div class="landing-btns">
+        <button class="btn-primary" onclick="goTo('page-meg-lock')">Meg's Letters 🦕</button>
+        <button class="btn-nalia" onclick="goTo('page-nalia-lock')">Nalia's Letters 🌸</button>
+      </div>
+      <button class="jar-btn" onclick="openJar()">🫙 Our Jar</button>
+      <p class="from-line">— with love, always 🩷</p>
+    </div>
+  </div>
+
+  <!-- MEG LOCK -->
+  <div id="page-meg-lock" class="page">
+    <div class="lock-card" style="border-color:rgba(107,124,58,0.3);">
+      <div class="lock-icon">🌿</div>
+      <h1 class="lock-title" style="color:var(--warm-brown);">Meg's Corner</h1>
+      <p class="lock-sub" style="color:var(--dim);">enter the password, love</p>
+      <input class="lock-input" type="password" id="meg-pw" placeholder="· · · · · ·"
+        style="border-color:rgba(107,124,58,0.3);"
+        onkeydown="if(event.key==='Enter') checkMegPassword()">
+      <p class="lock-error" id="meg-pw-error"></p>
+      <button class="btn-primary" style="width:100%;font-size:20px;padding:12px;" onclick="checkMegPassword()">come in 🌿</button>
+      <br><br>
+      <button class="back-btn" style="align-self:center;margin:0;color:var(--dim);" onclick="goTo('page-landing')">← back</button>
+    </div>
+  </div>
+
+  <!-- MEG'S LETTERS -->
+  <div id="page-letters" class="page" style="align-items:flex-start;">
+    <div style="max-width:1100px;width:100%;display:flex;flex-direction:column;align-items:center;">
+      <button class="back-btn" onclick="goTo('page-landing')">← back</button>
+      <div class="page-header">
+        <h1>Letters for You 💚</h1>
+      </div>
+      <div class="tab-bar" id="meg-tab-bar">
+        <button class="tab-btn active" onclick="switchTab('meg','sent',this)">Sent</button>
+        <button class="tab-btn" onclick="switchTab('meg','unsent',this)">Unsent</button>
+      </div>
+      <p id="meg-unsent-note" style="font-family:'Lora',serif;font-style:italic;font-size:12px;color:rgba(74,90,30,0.5);margin-bottom:20px;display:none;">only you can see these 🌿</p>
+      <div class="letters-grid" id="meg-letters-grid">
+        <!-- envelopes injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- NALIA SETUP -->
+  <div id="page-nalia-setup" class="page">
+    <div class="lock-card">
+      <div class="lock-icon">🌸</div>
+      <h1 class="lock-title">Set Your Password</h1>
+      <p class="lock-sub" style="margin-bottom:8px;">choose a password for your corner, love</p>
+      <p class="lock-sub" style="font-size:11px;margin-bottom:22px;">you'll use this every time you visit 🌸</p>
+      <input class="lock-input" type="password" id="nalia-setup-pw" placeholder="new password" style="margin-bottom:10px;">
+      <input class="lock-input" type="password" id="nalia-setup-pw2" placeholder="confirm password"
+        onkeydown="if(event.key==='Enter') saveNaliaPassword()">
+      <p class="lock-error" id="setup-error"></p>
+      <button class="btn-pink" onclick="saveNaliaPassword()">save and enter 🌸</button>
+      <br><br>
+      <button class="back-btn" style="align-self:center;margin:0;" onclick="goTo('page-landing')">← back</button>
+    </div>
+  </div>
+
+  <!-- NALIA LOCK -->
+  <div id="page-nalia-lock" class="page">
+    <div class="lock-card">
+      <div class="lock-icon">🌸</div>
+      <h1 class="lock-title">Nalia's Corner</h1>
+      <p class="lock-sub">enter the password, love</p>
+      <input class="lock-input" type="password" id="nalia-pw" placeholder="· · · · · ·"
+        onkeydown="if(event.key==='Enter') checkPassword()">
+      <p class="lock-error" id="pw-error"></p>
+      <button class="btn-pink" onclick="checkPassword()">come in 🌸</button>
+      <br><br>
+      <button class="back-btn" style="align-self:center;margin:0;" onclick="goTo('page-landing')">← back</button>
+    </div>
+  </div>
+
+  <!-- ════════ NALIA'S LETTERS ════════ -->
+  <div id="page-nalia-letters" class="page" style="align-items:flex-start;">
+    <div style="max-width:1100px;width:100%;display:flex;flex-direction:column;align-items:center;">
+      <button class="back-btn" style="color:var(--nalia-dim);" onclick="goTo('page-landing')">← back</button>
+      <div class="page-header nalia-header">
+        <h1>Nalia's Letters 🌸</h1>
+      </div>
+      <div class="tab-bar nalia-tab-bar" id="nalia-tab-bar">
+        <button class="tab-btn active" onclick="switchTab('nalia','sent',this)">Sent</button>
+        <button class="tab-btn" onclick="switchTab('nalia','unsent',this)">Unsent</button>
+      </div>
+      <p id="nalia-unsent-note" style="font-family:'Lora',serif;font-style:italic;font-size:12px;color:rgba(180,100,130,0.5);margin-bottom:20px;display:none;">only you can see these 🌸</p>
+      <div class="letters-grid" id="nalia-letters-grid">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ READ MODAL ════════ -->
+  <div id="letter-modal">
+    <div class="modal-backdrop" onclick="closeModal()"></div>
+    <div class="letter-paper" id="modal-paper">
+      <div id="modal-top-bar" style="position:absolute;top:14px;right:18px;display:flex;gap:8px;align-items:center;"></div>
+      <p class="letter-date" id="modal-date"></p>
+      <h2 class="letter-title" id="modal-title"></h2>
+      <div class="letter-divider"><span>💚</span></div>
+      <div class="letter-body" id="modal-body"></div>
+      <p class="letter-sign" id="modal-sign"></p>
+    </div>
+  </div>
+
+  <!-- ════════ WRITE MODAL ════════ -->
+  <div id="write-modal">
+    <div class="modal-backdrop" onclick="closeWrite()"></div>
+    <div class="write-paper" id="write-paper">
+      <button class="close-btn" onclick="closeWrite()">close ×</button>
+      <div style="display:flex;gap:10px;margin-bottom:18px;" id="write-category-wrap">
+        <button class="tab-btn active" id="cat-sent-btn" style="padding:6px 18px;font-size:15px;" onclick="selectCategory('sent',this)">sent</button>
+        <button class="tab-btn" id="cat-unsent-btn" style="padding:6px 18px;font-size:15px;" onclick="selectCategory('unsent',this)">unsent</button>
+      </div>
+      <span class="write-title-label">letter title</span>
+      <input class="write-title-input" id="write-title" placeholder="give this letter a name...">
+      <textarea class="write-body-input" id="write-body" placeholder="dear Meg,&#10;&#10;..."></textarea>
+      <div class="write-actions">
+        <button class="btn-cancel" onclick="closeWrite()">cancel</button>
+        <button class="btn-save" id="write-save-btn" onclick="saveLetter()">seal & save 💚</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── DATA ──
+    const MEG_PASSWORD = 'naliatrishagracedalosa';
+    let currentMode = 'meg';
+    let currentViewer = 'meg'; // who is logged in right now
+    let currentTab  = { meg: 'sent', nalia: 'sent' };
+    let writeCategory = 'sent';
+
+    function getLetters(who) {
+      return JSON.parse(localStorage.getItem('letters_' + who) || '[]');
+    }
+    function saveLetters(who, arr) {
+      localStorage.setItem('letters_' + who, JSON.stringify(arr));
+    }
+
+    // ── MEG PASSWORD ──
+    function checkMegPassword() {
+      const val = document.getElementById('meg-pw').value;
+      if (val === MEG_PASSWORD) {
+        document.getElementById('meg-pw').value = '';
+        document.getElementById('meg-pw-error').textContent = '';
+        goTo('page-letters');
+      } else {
+        document.getElementById('meg-pw-error').textContent = 'wrong password 🌿';
+        document.getElementById('meg-pw').value = '';
+      }
+    }
+
+    // ── NALIA DYNAMIC PASSWORD ──
+    function getNaliaPassword() {
+      return localStorage.getItem('nalia_pw') || null;
+    }
+    function saveNaliaPassword() {
+      const pw1 = document.getElementById('nalia-setup-pw').value.trim();
+      const pw2 = document.getElementById('nalia-setup-pw2').value.trim();
+      if (!pw1) { document.getElementById('setup-error').textContent = 'please enter a password 🌸'; return; }
+      if (pw1 !== pw2) { document.getElementById('setup-error').textContent = "passwords don't match 🌸"; return; }
+      localStorage.setItem('nalia_pw', pw1);
+      document.getElementById('nalia-setup-pw').value = '';
+      document.getElementById('nalia-setup-pw2').value = '';
+      document.getElementById('setup-error').textContent = '';
+      goTo('page-nalia-letters');
+    }
+
+    // ── NAVIGATION ──
+    async function goTo(id) {
+      if (id === 'page-nalia-lock' && !getNaliaPassword()) id = 'page-nalia-setup';
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
+      if (id === 'page-letters') {
+        currentViewer = 'meg';
+        try { await loadLetters('meg'); } catch(e) { console.warn(e); }
+        renderGrid('meg');
+      }
+      if (id === 'page-nalia-letters') {
+        currentViewer = 'nalia';
+        try { await loadLetters('nalia'); } catch(e) { console.warn(e); }
+        renderGrid('nalia');
+      }
+    }
+
+    // ── NALIA PASSWORD CHECK ──
+    function checkPassword() {
+      const val = document.getElementById('nalia-pw').value;
+      const stored = getNaliaPassword();
+      if (stored && val === stored) {
+        document.getElementById('nalia-pw').value = '';
+        document.getElementById('pw-error').textContent = '';
+        goTo('page-nalia-letters');
+      } else {
+        document.getElementById('pw-error').textContent = 'hmm, try again love 🌸';
+        document.getElementById('nalia-pw').value = '';
+      }
+    }
+
+    // ── TABS ──
+    function switchTab(who, tab, btn) {
+      // receivers can't switch to unsent
+      if (tab === 'unsent' && currentViewer !== who) return;
+      currentTab[who] = tab;
+      const bar = document.getElementById(who + '-tab-bar');
+      bar.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const note = document.getElementById(who + '-unsent-note');
+      if (note) note.style.display = tab === 'unsent' ? 'block' : 'none';
+      renderGrid(who);
+    }
+
+    // ── RENDER GRIDS ──
+    function renderGrid(who) {
+      const grid = document.getElementById(who === 'meg' ? 'meg-letters-grid' : 'nalia-letters-grid');
+      const allLetters = getLetters(who);
+      const tab = currentTab[who] || 'sent';
+
+      // Filter by tab — receiver can NEVER see unsent letters
+      const isOwner = currentViewer === who;
+      let letters;
+      if (isOwner && tab === 'unsent') {
+        letters = allLetters.filter(l => l.category === 'unsent');
+      } else {
+        // sent tab OR receiver viewing — only show sent
+        letters = allLetters.filter(l => !l.category || l.category === 'sent');
+      }
+
+      grid.innerHTML = '';
+
+      letters.forEach((letter, i) => {
+        // find real index in allLetters for deletion
+        const realIndex = allLetters.indexOf(letter);
+        const wrap = document.createElement('div');
+        wrap.className = 'envelope-wrap';
+        wrap.style.position = 'relative';
+        wrap.innerHTML = `
+          <div class="envelope ${who === 'nalia' ? 'nalia-envelope' : ''}">
+            <div class="env-body"></div>
+            <div class="env-letter-peek"></div>
+            <div class="wax-seal ${who === 'nalia' ? 'wax-nalia' : 'wax-meg'}"></div>
+            <div class="env-flap"></div>
+          </div>
+          <button class="env-delete-btn" title="delete" onclick="deleteLetter(event,'${who}',${realIndex})">×</button>
+          <p class="env-label ${who === 'nalia' ? 'nalia-env-label' : ''}">${letter.title}</p>
+          <p class="env-hint">${letter.date}</p>
+        `;
+        // unread dot
+        if (isUnread(who, letter)) {
+          const dot = document.createElement('div');
+          dot.className = 'unread-dot';
+          wrap.querySelector('.envelope').style.position = 'relative';
+          wrap.querySelector('.envelope').appendChild(dot);
+        }
+        wrap.querySelector('.envelope').addEventListener('click', () => openEnvelope(wrap, letter, who));
+
+        grid.appendChild(wrap);
+      });
+
+      // Add new letter button
+      const addWrap = document.createElement('div');
+      addWrap.className = 'add-envelope-wrap';
+      addWrap.innerHTML = `
+        <div class="add-box ${who === 'nalia' ? 'nalia-add-box' : ''}">+</div>
+        <p class="add-label ${who === 'nalia' ? 'nalia-add-label' : ''}">write a letter</p>
+      `;
+      addWrap.addEventListener('click', () => openWrite(who));
+      grid.appendChild(addWrap);
+    }
+
+    // ── DELETE ──
+    async function deleteLetter(e, who, index) {
+      e.stopPropagation();
+      const letters = getLetters(who);
+      const letter = letters[index];
+      if (letter && letter.id) await deleteLetterDB(letter.id);
+      await loadLetters(who);
+      renderGrid(who);
+    }
+
+    // ── CATEGORY SELECT IN WRITE MODAL ──
+    function selectCategory(cat, btn) {
+      writeCategory = cat;
+      const wrap = document.getElementById('write-category-wrap');
+      wrap.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+
+
+    // ── OPEN ENVELOPE ──
+    let activeEnvelopeWrap = null;
+
+    function openEnvelope(wrap, letter, who) {
+      // tilt the envelope sideways
+      wrap.classList.add('tilting');
+
+      if (!wrap.classList.contains('opened')) {
+        wrap.classList.add('opened');
+        // flap opens, then letter slides out, then modal appears
+        setTimeout(() => {
+          showLetter(letter, who, wrap);
+        }, 700);
+      } else {
+        setTimeout(() => showLetter(letter, who, wrap), 200);
+      }
+    }
+
+    function showLetter(letter, who, wrap) {
+      activeEnvelopeWrap = wrap;
+      const isNalia = who === 'nalia';
+
+      const envBg     = isNalia ? '#fdf4f6,#f0d0da' : '#ddd0b8,#cfc0a0';
+      const envBottom = isNalia ? '#e8b0c0' : '#6b4e28';
+      const sealBg    = isNalia ? '#e890a8,#b5667a 45%,#8a3055 75%,#5a1530' : '#a0b86a,#6b7c3a 45%,#4a5a1e 75%,#2e3810';
+      const sealEmoji = isNalia ? '🌸' : '';
+
+      // Step 1: dark overlay (stays until modal closes)
+      const overlay = document.createElement('div');
+      overlay.className = 'env-pop-overlay';
+      overlay.style.zIndex = '1000';
+      document.body.appendChild(overlay);
+
+      // Step 2: envelope zooms in, tilted, open — and STAYS
+      const flash = document.createElement('div');
+      flash.className = 'modal-envelope-flash zoom-in';
+      flash.style.zIndex = '1001';
+      flash.innerHTML = `
+        <div style="width:100%;height:100%;position:relative;filter:drop-shadow(0 20px 60px rgba(0,0,0,0.6));">
+          <div style="position:absolute;inset:0;background:linear-gradient(165deg,${envBg});border-radius:4px;border:1px solid rgba(100,70,30,0.2);box-shadow:inset 0 0 30px rgba(80,50,20,0.1);"></div>
+          <div style="position:absolute;top:0;left:0;bottom:0;width:50%;background:linear-gradient(90deg,${envBottom},transparent);clip-path:polygon(0 0,100% 28%,100% 72%,0 100%);"></div>
+          <div style="position:absolute;top:0;right:0;bottom:0;width:50%;background:linear-gradient(270deg,${envBottom},transparent);clip-path:polygon(0 28%,100% 0,100% 100%,0 72%);"></div>
+          <div style="position:absolute;bottom:0;left:0;right:0;height:52%;background:${envBottom};clip-path:polygon(0 38%,50% 100%,100% 38%,100% 100%,0 100%);border-radius:0 0 4px 4px;"></div>
+          <div style="position:absolute;top:0;left:0;right:0;height:52%;background:linear-gradient(180deg,${envBg.split(',')[0]},${envBottom});clip-path:polygon(0 0,50% 78%,100% 0);transform-origin:top center;transform:rotateX(180deg);border-radius:4px 4px 0 0;"></div>
+          <div style="position:absolute;bottom:30%;left:8%;right:8%;height:45%;background:${isNalia ? '#fdf4f6' : '#eef0e0'};border-radius:3px 3px 0 0;box-shadow:0 -4px 12px rgba(0,0,0,0.15);display:flex;align-items:center;justify-content:center;">
+            <span style="font-family:'Dancing Script',cursive;font-size:clamp(14px,3vw,22px);color:${isNalia ? '#b5667a' : '#1a2206'};opacity:0.5;font-style:italic;">for you</span>
+          </div>
+          <div style="position:absolute;bottom:28%;left:50%;transform:translateX(-50%);width:clamp(44px,8vw,64px);height:clamp(44px,8vw,64px);background:radial-gradient(circle at 38% 30%,${sealBg});border-radius:50%;box-shadow:0 3px 14px rgba(0,0,0,0.5),inset 0 2px 4px rgba(255,255,255,0.2),inset 0 -1px 3px rgba(0,0,0,0.3);border:2px solid rgba(0,0,0,0.15);outline:2px solid rgba(255,255,255,0.1);outline-offset:4px;z-index:2;"></div>
+        </div>`;
+      document.body.appendChild(flash);
+
+      // Step 3: letter slides in ON TOP of envelope after 700ms
+      setTimeout(() => {
+        const modal = document.getElementById('letter-modal');
+        const paper = document.getElementById('modal-paper');
+        paper.className = 'letter-paper slide-in' + (isNalia ? ' nalia-paper' : '');
+        document.getElementById('modal-date').textContent = letter.date;
+        document.getElementById('modal-title').textContent = letter.title;
+        document.getElementById('modal-sign').textContent = isNalia
+          ? '— yours always, Nalia 🌸'
+          : '— with love always, Meg 💚';
+
+        // Mark as read
+        markRead(who, letter);
+        // Build action buttons based on sender vs receiver
+        const actionsDiv = document.getElementById('modal-top-bar');
+        actionsDiv.innerHTML = '';
+        const isSender = currentViewer === who;
+        // close button always shown
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'modal-top-btn close-t';
+        closeBtn.textContent = 'close';
+        closeBtn.onclick = closeModal;
+        // delete button — both sender and receiver
+        const delBtn = document.createElement('button');
+        delBtn.className = 'modal-top-btn delete-t';
+        delBtn.textContent = 'delete';
+        delBtn.onclick = () => {
+          // remove existing confirm if any
+          const existing = document.getElementById('delete-confirm-bar');
+          if (existing) existing.remove();
+          // fixed overlay confirm
+          const bar = document.createElement('div');
+          bar.id = 'delete-confirm-bar';
+          bar.style.cssText = 'position:fixed;bottom:30px;left:50%;transform:translateX(-50%);z-index:2000;background:rgba(100,20,20,0.97);padding:14px 22px;border-radius:8px;display:flex;align-items:center;gap:16px;box-shadow:0 8px 30px rgba(0,0,0,0.5);';
+          bar.innerHTML = `
+            <span style="font-family:'Lora',serif;font-style:italic;font-size:13px;color:#fce8e8;white-space:nowrap;">delete this letter?</span>
+            <button onclick="document.getElementById('delete-confirm-bar').remove()" style="font-family:'Lora',serif;font-style:italic;font-size:12px;background:none;border:1px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.7);padding:5px 14px;border-radius:20px;cursor:pointer;">no</button>
+            <button id="confirm-yes-btn" style="font-family:'Lora',serif;font-style:italic;font-size:12px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.6);color:white;padding:5px 14px;border-radius:20px;cursor:pointer;font-weight:600;">yes</button>
+          `;
+          document.body.appendChild(bar);
+          document.getElementById('confirm-yes-btn').onclick = () => {
+            bar.remove();
+            (async () => {
+            if (letter.id) await deleteLetterDB(letter.id);
+            await loadLetters(who);
+            closeModal();
+            renderGrid(who);
+          })();
+          };
+        };
+        if (isSender) {
+          // sender gets: edit + delete + close
+          const editBtn = document.createElement('button');
+          editBtn.className = 'modal-top-btn edit-t';
+          editBtn.textContent = 'edit';
+          editBtn.onclick = () => {
+            closeModal();
+            const all = getLetters(who);
+            const idx = all.findIndex(l => l.title === letter.title && l.date === letter.date);
+            editLetter(who, idx);
+          };
+          actionsDiv.appendChild(editBtn);
+          actionsDiv.appendChild(delBtn);
+          actionsDiv.appendChild(closeBtn);
+        } else {
+          // receiver gets: delete + close only
+          actionsDiv.appendChild(delBtn);
+          actionsDiv.appendChild(closeBtn);
+        }
+
+        const body = document.getElementById('modal-body');
+        if (letter.body && letter.body.trim()) {
+          body.textContent = letter.body;
+        } else {
+          body.innerHTML = `<p class="letter-placeholder" style="${isNalia ? 'color:rgba(240,190,210,0.4);' : ''}">— this letter is still being written... —</p>`;
+        }
+
+        const dividerSpan = paper.querySelector('.letter-divider span');
+        if (dividerSpan) dividerSpan.textContent = isNalia ? '🌸' : '💚';
+
+        // envelope stays visible behind the letter
+        modal.style.zIndex = '1003';
+        modal.classList.add('active');
+
+        // store cleanup so closeModal can remove envelope+overlay
+        modal._flashEl   = flash;
+        modal._overlayEl = overlay;
+      }, 700);
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('letter-modal');
+      modal.classList.remove('active');
+      // clear top bar buttons
+      const topBar = document.getElementById('modal-top-bar');
+      if (topBar) topBar.innerHTML = '';
+      // clear any stuck confirm bar
+      const confirmBar = document.getElementById('delete-confirm-bar');
+      if (confirmBar) confirmBar.remove();
+      // remove envelope flash + overlay
+      if (modal._flashEl)   { modal._flashEl.remove();   modal._flashEl = null; }
+      if (modal._overlayEl) { modal._overlayEl.remove(); modal._overlayEl = null; }
+      // close envelope in grid
+      if (activeEnvelopeWrap) {
+        activeEnvelopeWrap.classList.remove('opened', 'tilting');
+        activeEnvelopeWrap = null;
+      }
+    }
+
+    // ── WRITE ──
+    function openWrite(who) {
+      currentMode = who;
+      writeCategory = 'sent';
+      const wp = document.getElementById('write-paper');
+      wp.className = 'write-paper ' + (who === 'meg' ? 'meg-write' : 'nalia-write');
+      const saveBtn = document.getElementById('write-save-btn');
+      saveBtn.textContent = who === 'meg' ? 'seal & save 💚' : 'seal & save 🌸';
+      document.getElementById('write-title').value = '';
+      document.getElementById('write-body').value = '';
+      // reset category tabs styling
+      const catWrap = document.getElementById('write-category-wrap');
+      if (catWrap) {
+        catWrap.querySelectorAll('.tab-btn').forEach((b,i) => {
+          b.classList.toggle('active', i === 0);
+          // color nalia's tabs pink
+          if (who === 'nalia') b.style.color = b.classList.contains('active') ? 'var(--nalia-deep)' : 'rgba(180,100,130,0.4)';
+          else b.style.color = '';
+        });
+      }
+      document.getElementById('write-modal').classList.add('active');
+    }
+
+    // ── EDIT ──
+    let editWho = null;
+    let editIndex = null;
+
+    function editLetter(who, index) {
+      editWho = who;
+      editIndex = index;
+      const letters = getLetters(who);
+      const letter = letters[index];
+      const ep = document.getElementById('edit-paper');
+      ep.className = 'write-paper ' + (who === 'meg' ? 'meg-write' : 'nalia-write');
+      document.getElementById('edit-title').value = letter.title;
+      document.getElementById('edit-body').value = letter.body || '';
+      const saveBtn = document.getElementById('edit-save-btn');
+      saveBtn.textContent = who === 'meg' ? 'save changes 💚' : 'save changes 🌸';
+      document.getElementById('edit-modal').style.display = 'flex';
+    }
+
+    function closeEdit() {
+      document.getElementById('edit-modal').style.display = 'none';
+      editWho = null; editIndex = null;
+    }
+
+    async function saveEdit() {
+      const title = document.getElementById('edit-title').value.trim();
+      const body  = document.getElementById('edit-body').value.trim();
+      if (!title) { document.getElementById('edit-title').focus(); return; }
+      const letters = getLetters(editWho);
+      const letter = letters[editIndex];
+      if (letter && letter.id) await updateLetterDB(letter.id, title, body);
+      await loadLetters(editWho);
+      closeEdit();
+      renderGrid(editWho);
+    }
+
+    function closeWrite() {
+      document.getElementById('write-modal').classList.remove('active');
+    }
+
+    async function saveLetter() {
+      const title = document.getElementById('write-title').value.trim();
+      const body  = document.getElementById('write-body').value.trim();
+      if (!title) {
+        document.getElementById('write-title').focus();
+        return;
+      }
+      await saveLetterDB(currentMode, { title, body, category: writeCategory, viewer: currentViewer });
+      await loadLetters(currentMode);
+      closeWrite();
+      // switch to the tab matching what was just saved
+      currentTab[currentMode] = writeCategory;
+      const bar = document.getElementById(currentMode + '-tab-bar');
+      if (bar) {
+        bar.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        const idx = writeCategory === 'sent' ? 0 : 1;
+        if (bar.children[idx]) bar.children[idx].classList.add('active');
+      }
+      const note = document.getElementById(currentMode + '-unsent-note');
+      if (note) note.style.display = writeCategory === 'unsent' ? 'block' : 'none';
+      renderGrid(currentMode);
+    }
+
+
+    // ── REMINDER JAR ──
+    const NOTE_COLORS = [
+      { bg: '#fef3a8', text: '#6b5a00' },
+      { bg: '#ffd6e0', text: '#8b1a3a' },
+      { bg: '#c8f0c8', text: '#1a5c1a' },
+      { bg: '#bde8f8', text: '#0a4a6e' },
+      { bg: '#e8d4f8', text: '#4a1a7a' },
+      { bg: '#ffd8b0', text: '#7a3000' },
+    ];
+    let selectedColor = 0;
+    let activeNoteIndex = null;
+
+    // notes now use Supabase (getNotes/loadNotes defined above)
+
+    async function openJar() {
+      try { await loadNotes(); } catch(e) { console.warn('notes load failed', e); }
+      renderJarSlips();
+      renderSwatches();
+      document.getElementById('jar-modal').classList.add('active');
+    }
+    function closeJar() {
+      document.getElementById('jar-modal').classList.remove('active');
+    }
+
+    function renderSwatches() {
+      const wrap = document.getElementById('color-swatches');
+      wrap.innerHTML = '';
+      NOTE_COLORS.forEach((col, i) => {
+        const s = document.createElement('div');
+        s.className = 'swatch' + (i === selectedColor ? ' selected' : '');
+        s.style.background = col.bg;
+        s.onclick = () => { selectedColor = i; renderSwatches(); };
+        wrap.appendChild(s);
+      });
+    }
+
+    function renderJarSlips() {
+      const slips = document.getElementById('jar-slips');
+      const empty = document.getElementById('jar-empty');
+      const notes = getNotes();
+      slips.innerHTML = '';
+
+      if (notes.length === 0) {
+        empty.style.display = 'flex';
+        return;
+      }
+      empty.style.display = 'none';
+
+      // seeded random — consistent positions
+      function sr(seed) {
+        const x = Math.sin(seed * 9301 + 49297) * 233280;
+        return x - Math.floor(x);
+      }
+
+      // Each slip: fixed size, placed in grid from bottom-up, slight random nudge + tilt
+      const JAR_W = 200;   // inner usable width
+      const JAR_H = 295;   // inner usable height
+      const SLIP_W = 40;
+      const SLIP_H = 32;
+      const COLS = Math.floor(JAR_W / (SLIP_W + 4)); // ~4 cols
+      const ROWS = Math.floor(JAR_H / (SLIP_H + 4)); // ~6 rows
+      const COL_W = JAR_W / COLS;
+      const ROW_H = JAR_H / ROWS;
+      const PAD_X = 8;
+
+      notes.forEach((note, i) => {
+        const col = NOTE_COLORS[note.colorIdx] || NOTE_COLORS[0];
+
+        // fill bottom-up: row 0 = bottom row
+        const row = Math.floor(i / COLS);
+        const colIdx = i % COLS;
+
+        // base position — bottom of jar first
+        const baseX = PAD_X + colIdx * COL_W + (COL_W - SLIP_W) / 2;
+        const baseY = JAR_H - (row + 1) * ROW_H + (ROW_H - SLIP_H) / 2;
+
+        // small natural nudge (max ±6px) so not perfectly grid-like
+        const nudgeX = (sr(i * 2) - 0.5) * 12;
+        const nudgeY = (sr(i * 2 + 1) - 0.5) * 8;
+
+        // slight tilt only (±12deg max) — readable, realistic
+        const tilt = (sr(i * 3 + 7) - 0.5) * 24;
+
+        const x = Math.max(4, Math.min(JAR_W - SLIP_W - 4, baseX + nudgeX));
+        const y = Math.max(4, Math.min(JAR_H - SLIP_H - 4, baseY + nudgeY));
+
+        const slip = document.createElement('div');
+        slip.className = 'paper-slip';
+        slip.style.cssText = [
+          'background:' + col.bg,
+          'left:' + x + 'px',
+          'top:' + y + 'px',
+          'width:' + SLIP_W + 'px',
+          'height:' + SLIP_H + 'px',
+          'transform:rotate(' + tilt + 'deg)',
+          'z-index:' + (3 + row),
+        ].join(';');
+        slip.title = note.text;
+        slip.onclick = () => openNotePopup(i);
+        slips.appendChild(slip);
+      });
+    }
+
+    function openNotePopup(i) {
+      activeNoteIndex = i;
+      const notes = getNotes();
+      const note = notes[i];
+      const col = NOTE_COLORS[note.colorIdx] || NOTE_COLORS[0];
+      const card = document.getElementById('note-popup-card');
+      card.style.background = col.bg;
+      card.style.color = col.text;
+      document.getElementById('note-popup-text').textContent = note.text;
+      document.getElementById('note-popup-author').textContent = note.author || '';
+      document.getElementById('note-popup-delete').style.color = col.text;
+      document.getElementById('note-popup-delete').onclick = () => deleteNote(i);
+
+      // edit — only for the person who dropped it
+      // always remove old edit btn to avoid duplicates
+      const oldEBtn = document.getElementById('note-edit-btn');
+      if (oldEBtn) oldEBtn.remove();
+
+      const actionsBar = document.querySelector('#note-popup-card .note-actions-bar');
+      if (note.viewer && note.viewer === currentViewer) {
+        const eBtn = document.createElement('button');
+        eBtn.id = 'note-edit-btn';
+        eBtn.className = 'note-popup-delete';
+        eBtn.style.color = col.text;
+        eBtn.textContent = 'edit';
+        eBtn.onclick = () => {
+          closeNotePopup();
+          document.getElementById('note-text').value = note.text;
+          document.getElementById('note-author').value = note.author || '';
+          selectedColor = note.colorIdx || 0;
+          renderSwatches();
+          window._editNoteIdx = i;
+          document.querySelector('.btn-add-note').textContent = 'save edit';
+        };
+        if (actionsBar) actionsBar.appendChild(eBtn);
+      }
+
+      document.getElementById('note-popup').classList.add('active');
+    }
+
+    function closeNotePopup() {
+      document.getElementById('note-popup').classList.remove('active');
+      activeNoteIndex = null;
+    }
+
+    async function addNote() {
+      const text = document.getElementById('note-text').value.trim();
+      const author = document.getElementById('note-author').value.trim();
+      if (!text) { document.getElementById('note-text').focus(); return; }
+      const notes = getNotes();
+      if (window._editNoteIdx !== undefined) {
+        const note = notes[window._editNoteIdx];
+        if (note && note.id) await updateNoteDB(note.id, text, author, selectedColor);
+        delete window._editNoteIdx;
+        document.querySelector('.btn-add-note').textContent = 'drop it in';
+      } else {
+        await saveNoteDB({ text, author, colorIdx: selectedColor, viewer: currentViewer });
+      }
+      await loadNotes();
+      document.getElementById('note-text').value = '';
+      document.getElementById('note-author').value = '';
+      renderJarSlips();
+    }
+
+    async function deleteNote(i) {
+      closeNotePopup();
+      const notes = getNotes();
+      const note = notes[i];
+      if (note && note.id) await deleteNoteDB(note.id);
+      await loadNotes();
+      renderJarSlips();
+    }
+
+    // ── UNREAD DOTS ──
+    function getReadSet(who) {
+      return new Set(JSON.parse(localStorage.getItem('read_' + who) || '[]'));
+    }
+    function markRead(who, letter) {
+      const set = getReadSet(who);
+      set.add(letter.title + '|' + letter.date);
+      localStorage.setItem('read_' + who, JSON.stringify([...set]));
+    }
+    function isUnread(who, letter) {
+      // only show dot to the receiver (not the sender)
+      if (currentViewer === who) return false;
+      const set = getReadSet(who);
+      return !set.has(letter.title + '|' + letter.date);
+    }
+
+    // Reset Nalia password so she sets a new one
+    localStorage.removeItem('nalia_pw');
+
+    // initial render (no DB load needed until navigating)
+  </script>
+
+  <!-- EDIT MODAL -->
+  <div id="edit-modal" style="display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:30px 20px;">
+    <div class="modal-backdrop" onclick="closeEdit()"></div>
+    <div class="write-paper meg-write" id="edit-paper">
+      <button class="close-btn" onclick="closeEdit()">close ×</button>
+      <span class="write-title-label">edit letter</span>
+      <input class="write-title-input" id="edit-title" placeholder="letter title...">
+      <textarea class="write-body-input" id="edit-body" placeholder="your letter..."></textarea>
+      <div class="write-actions">
+        <button class="btn-cancel" onclick="closeEdit()">cancel</button>
+        <button class="btn-save" id="edit-save-btn" onclick="saveEdit()">save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ JAR MODAL ════════ -->
+  <div id="jar-modal">
+    <div class="jar-backdrop" onclick="closeJar()"></div>
+    <div class="jar-container">
+      <button class="jar-back-btn" onclick="closeJar()">← back</button>
+
+      <div class="jar-main-row">
+      <!-- LEFT: jar + title -->
+      <div class="jar-left">
+        <p class="jar-title">Our Jar</p>
+        <div class="mason-jar">
+          <div class="jar-lid-ring"></div>
+          <div class="jar-lid"></div>
+          <div class="jar-body">
+            <div class="jar-shine"></div>
+            <div class="jar-shine2"></div>
+            <div class="jar-bottom-tint"></div>
+            <div class="jar-slips" id="jar-slips"></div>
+            <div class="jar-empty" id="jar-empty">drop your first note in...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: add note -->
+      <div class="jar-right">
+        <div class="jar-add-section">
+          <h3>drop a note in</h3>
+          <textarea class="note-text-input" id="note-text" placeholder="always sleep early..."></textarea>
+          <div class="note-options">
+            <input class="note-author-input" id="note-author" placeholder="— from?">
+            <div class="color-swatches" id="color-swatches"></div>
+            <button class="btn-add-note" onclick="addNote()">drop it in</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTE POPUP -->
+  <div id="note-popup">
+    <div class="modal-backdrop" onclick="closeNotePopup()"></div>
+    <div class="note-popup-card" id="note-popup-card">
+      <button class="note-popup-close" onclick="closeNotePopup()">✕</button>
+      <div id="note-popup-text"></div>
+      <span class="note-popup-author" id="note-popup-author"></span>
+      <div class="note-actions-bar">
+        <button class="note-popup-delete" id="note-popup-delete">delete</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
